@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vampirism SMP | Official Dashboard</title>
+    <style>
+        :root {
+            --vamp-red: #ff0033;
+            --vamp-green: #2ecc71;
+            --bg-dark: #070707;
+            --card-bg: #111111;
+            --glow: 0 0 15px var(--vamp-red);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* BLOOD DRIP ANIMATION */
+        .blood-drip {
+            position: fixed;
+            top: -100px;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(transparent, var(--vamp-red));
+            animation: drip linear infinite;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        @keyframes drip {
+            0% { transform: translateY(-100px); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            width: 95%;
+            padding: 50px 0;
+        }
+
+        /* HEADER SECTION */
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .glow-title {
+            color: var(--vamp-red);
+            text-shadow: var(--glow);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-size: 2.5rem;
+            margin: 10px 0;
+        }
+
+        /* BUTTONS / NAV */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #1a1a1a;
+            color: white;
+            border: 1px solid var(--vamp-red);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: var(--vamp-red);
+            box-shadow: var(--glow);
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CARDS */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+        }
+
+        .section-title {
+            color: var(--vamp-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+        }
+
+        /* IP BOX */
+        .ip-box {
+            background: #000;
+            border: 1px dashed var(--vamp-red);
+            padding: 15px;
+            font-family: monospace;
+            font-size: 1.4rem;
+            color: var(--vamp-red);
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        /* INTERACTIVE RULES */
+        .rule-row {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+        .rule-row:hover {
+            background: rgba(255, 0, 51, 0.05);
+            border-left-color: var(--vamp-red);
+        }
+        .rule-row:active {
+            animation: pulse 0.4s ease-out;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.5); }
+            100% { box-shadow: 0 0 0 15px rgba(255, 0, 51, 0); }
+        }
+
+        /* COLUMNS */
+        .mod-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .col { text-align: center; }
+        .col-header { 
+            font-weight: bold; 
+            margin-bottom: 15px; 
+            display: block; 
+            text-transform: uppercase;
+        }
+        .forbidden { color: var(--vamp-red); }
+        .permitted { color: var(--vamp-green); }
+
+        .list-item {
+            background: #000;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            color: #444;
+            padding-bottom: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blood-drip" style="left: 10%; animation-duration: 4s;"></div>
+    <div class="blood-drip" style="left: 30%; animation-duration: 7s;"></div>
+    <div class="blood-drip" style="left: 70%; animation-duration: 5s;"></div>
+    <div class="blood-drip" style="left: 90%; animation-duration: 9s;"></div>
+
+    <div class="container">
+        
+        <div class="header-section">
+            <h1 class="glow-title">&#129656; VAMPIRISM SMP &#129656;</h1>
+            <p>Every heart stolen is power gained.</p>
+            <div class="btn-group">
+                <a href="#rules" class="btn">Rules</a>
+                <a href="https://discord.gg/dFyEfZCwy5" class="btn" target="_blank">Discord</a>
+                <button class="btn" onclick="alert('&#129656; Shop Opening Soon!')">Web Shop</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="section-title">Server Connection</span>
+            <div class="ip-box">vampirismsmp.sdlf.fun</div>
+            <p style="text-align: center; font-size: 0.9rem;">Join the night. Survive the bloodlust.</p>
+        </div>
+
+        <div id="rules" class="card">
+            <span class="section-title">Rules of the Night</span>
+            
+            <div class="rule-row"><strong>&#129656; No Unfair Mods:</strong> Only skill decides your fate. No cheats.</div>
+            <div class="rule-row"><strong>&#129656; No Duping:</strong> Exploiting the system will result in a ban.</div>
+            <div class="rule-row"><strong>&#129656; No Kill Farming:</strong> Abuse of the lifesteal mechanic is forbidden.</div>
+            <div class="rule-row"><strong>&#129656; No Lag Machines:</strong> Try to break the server, and you're gone.</div>
+            <div class="rule-row"><strong>&#129656; Mace Cap:</strong> Only 5 maces exist in this world. Hunt them.</div>
+
+            <div class="mod-grid">
+                <div class="col">
+                    <span class="col-header forbidden">Forbidden</span>
+                    <div class="list-item">&#x274C; X-Ray / Freecam</div>
+                    <div class="list-item">&#x274C; Hacked Clients</div>
+                    <div class="list-item">&#x274C; Reach / Hitbox</div>
+                    <div class="list-item">&#x274C; Auto Totem</div>
+                </div>
+                <div class="col">
+                    <span class="col-header permitted">Permitted</span>
+                    <div class="list-item">&#x2705; Health Indicators</div>
+                    <div class="list-item">&#x2705; Simple Voice Chat</div>
+                    <div class="list-item">&#x2705; Performance Mods</div>
+                    <div class="list-item">&#x2705; Minimaps</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2026 Vampirism SMP | By entering, you accept all rules.<br>
+            <em>"The night watches. Your fate is yours to decide."</em>
+        </footer>
+
+    </div>
+
+</body>
+</html>
